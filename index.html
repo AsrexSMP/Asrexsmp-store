@@ -4,164 +4,108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AsrexSMP Store</title>
+<title>AsrexSMP Mağaza</title>
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Arial,sans-serif;background:#fff;color:#222}
-header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;position:sticky;top:0;background:white;z-index:5}
-.logo{font-size:23px;font-weight:900}
-.logo span{color:#c69b43}
-nav a{margin-left:12px;color:#333;text-decoration:none;font-weight:bold;font-size:13px}
-.hero{text-align:center;padding:75px 15px;background:#fafafa}
-.hero h1{font-size:36px;margin:0 0 12px}
-.hero p{color:#777}
-.btn{background:#c69b43;color:white;padding:12px 20px;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
-section{padding:40px 6%}
-.heading{text-align:center;margin-bottom:25px}
-.heading h2{font-size:27px}
-.heading p{color:#888}
-.members{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.member{border:1px solid #eee;border-radius:12px;padding:24px 10px;text-align:center}
-.member h3{font-size:23px;color:#bd923d}
-.member p{font-size:21px;font-weight:bold}
-.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.category{background:#fafafa;border:1px solid #eee;border-radius:12px;padding:30px 10px;text-align:center;text-decoration:none;color:#222}
-.category:hover,.member:hover,.product:hover{border-color:#c69b43}
-.symbol{font-size:40px}
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.product{border:1px solid #eee;border-radius:12px;padding:20px;text-align:center}
-.product h3{font-size:17px}
-.price{color:#bd923d;font-weight:bold}
-footer{text-align:center;padding:30px;background:#fafafa;color:#777}
-#cart{position:fixed;right:15px;bottom:15px;background:#222;color:white;padding:15px;border-radius:12px;z-index:10}
-@media(max-width:500px){
-nav a{font-size:11px;margin-left:6px}
-.hero h1{font-size:28px}
-}
+body{margin:0;background:#fff;color:#171717;font-family:Arial,sans-serif}
+header{background:#111;color:white;text-align:center;padding:35px 15px}
+header h1{color:#e6b83f;margin:0;font-size:34px}
+main{max-width:950px;margin:auto;padding:25px 16px}
+h2{border-left:4px solid #e6b83f;padding-left:12px;margin-top:35px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
+.card{border:1px solid #e5e5e5;border-radius:12px;padding:20px;text-align:center}
+.card h3{margin:8px 0}
+.price{font-size:22px;font-weight:bold;color:#b48616}
+button{border:0;border-radius:8px;background:#d9aa32;color:#111;padding:12px 16px;font-weight:bold;cursor:pointer;margin-top:10px}
+button:hover{background:#efc653}
+input{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;margin:8px 0 15px}
+#order{background:#f7f7f7;padding:20px;border-radius:12px;margin-top:30px}
+footer{text-align:center;background:#111;color:white;padding:22px;margin-top:35px}
+.small{color:#777;font-size:13px}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">ASREX<span>SMP</span></div>
-<nav>
-<a href="#uyelik">Üyelikler</a>
-<a href="#kategoriler">Kategoriler</a>
-<a href="#urunler">Ürünler</a>
-</nav>
+<h1>AsrexSMP</h1>
+<p>Macera seni bekliyor!</p>
 </header>
 
-<div class="hero">
-<h1>ASREXSMP STORE</h1>
-<p>AsrexSMP resmi mağazasına hoş geldin!</p>
-<a href="#kategoriler"><button class="btn">Mağazayı Keşfet</button></a>
+<main>
+
+<h2>Üyelik Paketleri</h2>
+<div class="grid">
+<div class="card"><h3>VIP</h3><div class="price">70 TL</div><button onclick="choose('VIP',70)">Sepete Ekle</button></div>
+<div class="card"><h3>MVP</h3><div class="price">140 TL</div><button onclick="choose('MVP',140)">Sepete Ekle</button></div>
+<div class="card"><h3>ELITE</h3><div class="price">200 TL</div><button onclick="choose('ELITE',200)">Sepete Ekle</button></div>
+<div class="card"><h3>ULTRON</h3><div class="price">350 TL</div><button onclick="choose('ULTRON',350)">Sepete Ekle</button></div>
 </div>
 
-<section id="uyelik">
-<div class="heading">
-<h2>👑 Üyelik Paketleri</h2>
-<p>Sana uygun üyeliği keşfet.</p>
+<h2>Kasa Anahtarları</h2>
+<div class="grid">
+<div class="card"><h3>🥚 Yumurta Kasası Anahtarı</h3><div class="price">45 TL</div><button onclick="choose('Yumurta Kasası Anahtarı',45)">Sepete Ekle</button></div>
+<div class="card"><h3>🌟 Efsanevi Kasa Anahtarı</h3><div class="price">60 TL</div><button onclick="choose('Efsanevi Kasa Anahtarı',60)">Sepete Ekle</button></div>
+<div class="card"><h3>💎 Elite Kasa Anahtarı</h3><div class="price">80 TL</div><button onclick="choose('Elite Kasa Anahtarı',80)">Sepete Ekle</button></div>
+<div class="card"><h3>⚡ Ultron Kasa Anahtarı</h3><div class="price">80 TL</div><button onclick="choose('Ultron Kasa Anahtarı',80)">Sepete Ekle</button></div>
 </div>
 
-<div class="members">
-<div class="member">
-<h3>VIP</h3><p>70 TL</p>
-<button class="btn" onclick="add('VIP',70)">Sepete Ekle</button>
+<h2>Özel Eşyalar</h2>
+<div class="grid">
+<div class="card"><h3>⚔️ Özel Eşyalar</h3><p>Fiyat yakında</p></div>
 </div>
-<div class="member">
-<h3>MVP</h3><p>140 TL</p>
-<button class="btn" onclick="add('MVP',140)">Sepete Ekle</button>
-</div>
-<div class="member">
-<h3>ELITE</h3><p>200 TL</p>
-<button class="btn" onclick="add('ELITE',200)">Sepete Ekle</button>
-</div>
-<div class="member">
-<h3>ULTRON</h3><p>350 TL</p>
-<button class="btn" onclick="add('ULTRON',350)">Sepete Ekle</button>
-</div>
-</div>
+
+<section id="order">
+<h2>Sipariş Oluştur</h2>
+<label>Minecraft Nick'in</label>
+<input id="nick" placeholder="Minecraft oyuncu adın">
+<p>Seçilen ürün: <b id="product">Henüz seçilmedi</b></p>
+<p>Toplam: <b id="total">0 TL</b></p>
+<button onclick="makeOrder()">Sipariş Bilgilerini Hazırla</button>
+<button onclick="copyOrder()">Siparişi Kopyala</button>
+<button onclick="openDiscord()">Discord'a Git</button>
+<p class="small">Sipariş bilgilerini kopyalayıp Discord sunucumuzdaki #siparişler kanalına gönderebilirsin.</p>
+<p id="message"></p>
 </section>
-
-<section id="kategoriler">
-<div class="heading">
-<h2>Ürün Kategorileri</h2>
-<p>Aradığın ürünleri keşfet.</p>
-</div>
-<div class="categories">
-<a class="category" href="#anahtarlar">
-<div class="symbol">🗝️</div>
-<h3>Kasa Anahtarları</h3>
-</a>
-<a class="category" href="#ozel">
-<div class="symbol">⚔️</div>
-<h3>Özel Eşyalar</h3>
-</a>
-</div>
-</section>
-
-<section id="urunler">
-<div class="heading">
-<h2>Ürünlerimiz</h2>
-<p>AsrexSMP ürün mağazası</p>
-</div>
-
-<h3 id="anahtarlar">🗝️ Kasa Anahtarları</h3>
-<div class="products">
-<div class="product">
-<div class="symbol">🔑</div>
-<h3>Gizem Anahtarı</h3>
-<p class="price">Fiyat yakında</p>
-<button class="btn" onclick="add('Gizem Anahtarı',0)">Sepete Ekle</button>
-</div>
-<div class="product">
-<div class="symbol">🗝️</div>
-<h3>Efsane Anahtarı</h3>
-<p class="price">Fiyat yakında</p>
-<button class="btn" onclick="add('Efsane Anahtarı',0)">Sepete Ekle</button>
-</div>
-</div>
-
-<h3 id="ozel" style="margin-top:35px">⚔️ Özel Eşyalar</h3>
-<div class="products">
-<div class="product">
-<div class="symbol">⚔️</div>
-<h3>Özel Eşya Paketi</h3>
-<p class="price">Fiyat yakında</p>
-<button class="btn" onclick="add('Özel Eşya Paketi',0)">Sepete Ekle</button>
-</div>
-<div class="product">
-<div class="symbol">💎</div>
-<h3>Elmas Paketi</h3>
-<p class="price">Fiyat yakında</p>
-<button class="btn" onclick="add('Elmas Paketi',0)">Sepete Ekle</button>
-</div>
-</div>
-</section>
-
-<div id="cart">
-🛒 Sepet: <span id="count">0</span> ürün
-<br>
-<span id="total">Toplam: 0 TL</span>
-</div>
+</main>
 
 <footer>
-<h3>ASREXSMP</h3>
-<p>AsrexSMP resmi mağazası</p>
-<p>© 2026 AsrexSMP</p>
+<p>© 2026 AsrexSMP - Tüm hakları saklıdır.</p>
 </footer>
 
 <script>
 let cart=[];
-function add(name,price){
-cart.push({name:name,price:price});
-document.getElementById('count').textContent=cart.length;
+function choose(name,price){
+cart.push({name,price});
+updateCart();
+document.getElementById("order").scrollIntoView({behavior:"smooth"});
+}
+function updateCart(){
 let total=cart.reduce((sum,item)=>sum+item.price,0);
-document.getElementById('total').textContent='Toplam: '+total+' TL';
-alert(name+' sepete eklendi!');
+document.getElementById("product").textContent=cart.map(x=>x.name).join(", ");
+document.getElementById("total").textContent=total+" TL";
+}
+function makeOrder(){
+let nick=document.getElementById("nick").value.trim();
+if(!nick||cart.length===0){
+document.getElementById("message").textContent="Nickini yaz ve ürün seç.";
+return;
+}
+let total=cart.reduce((sum,item)=>sum+item.price,0);
+window.orderText="🛒 AsrexSMP Siparişi\nMinecraft Nick: "+nick+"\nÜrünler:\n"+cart.map(x=>x.name+" - "+x.price+" TL").join("\n")+"\nToplam: "+total+" TL";
+document.getElementById("message").textContent="Sipariş hazır! Şimdi kopyalayabilirsin.";
+}
+async function copyOrder(){
+if(!window.orderText){makeOrder();if(!window.orderText)return;}
+try{
+await navigator.clipboard.writeText(window.orderText);
+document.getElementById("message").textContent="Sipariş kopyalandı!";
+}catch(e){
+document.getElementById("message").textContent=window.orderText;
+}
+}
+function openDiscord(){
+window.open("https://discord.gg/TDy8v7cRu","_blank");
 }
 </script>
-
 </body>
 </html>
