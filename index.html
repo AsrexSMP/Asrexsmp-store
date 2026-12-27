@@ -7,20 +7,31 @@
 <title>AsrexSMP Mağaza</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#171717;font-family:Arial,sans-serif}
-header{background:#111;color:white;text-align:center;padding:35px 15px}
+body{margin:0;font-family:Arial,sans-serif;background:#fff;color:#171717}
+header{background:#111;color:white;padding:25px 15px;text-align:center}
 header h1{color:#e6b83f;margin:0;font-size:34px}
-main{max-width:950px;margin:auto;padding:25px 16px}
-h2{border-left:4px solid #e6b83f;padding-left:12px;margin-top:35px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
-.card{border:1px solid #e5e5e5;border-radius:12px;padding:20px;text-align:center}
-.card h3{margin:8px 0}
-.price{font-size:22px;font-weight:bold;color:#b48616}
-button{border:0;border-radius:8px;background:#d9aa32;color:#111;padding:12px 16px;font-weight:bold;cursor:pointer;margin-top:10px}
+header p{margin:7px 0;color:#ddd}
+nav{display:flex;justify-content:center;gap:12px;padding:14px;background:#f7f7f7;flex-wrap:wrap}
+main{max-width:1000px;margin:auto;padding:25px 16px;min-height:400px}
+h2{border-left:4px solid #d9aa32;padding-left:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.card{border:1px solid #e5e5e5;border-radius:13px;padding:22px 15px;text-align:center}
+.card:hover{border-color:#d9aa32}
+.category{cursor:pointer;min-height:150px;display:flex;flex-direction:column;justify-content:center}
+.emoji{font-size:38px}
+.price{font-size:23px;font-weight:bold;color:#b48616;margin:12px 0}
+button{border:0;border-radius:8px;background:#d9aa32;color:#111;padding:12px 17px;font-weight:bold;cursor:pointer;margin-top:10px}
 button:hover{background:#efc653}
+.back{background:#eee}
 input{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;margin:8px 0 15px}
-#order{background:#f7f7f7;padding:20px;border-radius:12px;margin-top:30px}
-footer{text-align:center;background:#111;color:white;padding:22px;margin-top:35px}
+.hidden{display:none!important}
+.product-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ddd;padding:14px 0;flex-wrap:wrap}
+.product-row button{margin:3px;padding:8px 12px}
+.total{font-size:23px;font-weight:bold;margin:20px 0}
+.cart-count{background:#d9aa32;border-radius:20px;padding:3px 8px}
+footer{background:#111;color:white;text-align:center;padding:30px 15px;margin-top:30px}
+footer h3{color:#e6b83f}
+footer a{color:#e6b83f;font-weight:bold;text-decoration:none}
 .small{color:#777;font-size:13px}
 </style>
 </head>
@@ -31,81 +42,226 @@ footer{text-align:center;background:#111;color:white;padding:22px;margin-top:35p
 <p>Macera seni bekliyor!</p>
 </header>
 
+<nav>
+<button onclick="showHome()">Ana Sayfa</button>
+<button onclick="showCart()">🛒 Sepetim <span class="cart-count" id="count">0</span></button>
+</nav>
+
 <main>
 
-<h2>Üyelik Paketleri</h2>
+<section id="homePage">
+<h2>Mağaza Kategorileri</h2>
 <div class="grid">
-<div class="card"><h3>VIP</h3><div class="price">70 TL</div><button onclick="choose('VIP',70)">Sepete Ekle</button></div>
-<div class="card"><h3>MVP</h3><div class="price">140 TL</div><button onclick="choose('MVP',140)">Sepete Ekle</button></div>
-<div class="card"><h3>ELITE</h3><div class="price">200 TL</div><button onclick="choose('ELITE',200)">Sepete Ekle</button></div>
-<div class="card"><h3>ULTRON</h3><div class="price">350 TL</div><button onclick="choose('ULTRON',350)">Sepete Ekle</button></div>
+<div class="card category" onclick="showCategory('memberships')">
+<div class="emoji">👑</div>
+<h3>Üyelikler</h3>
+<p>VIP, MVP, ELITE, ULTRON</p>
 </div>
 
-<h2>Kasa Anahtarları</h2>
-<div class="grid">
-<div class="card"><h3>🥚 Yumurta Kasası Anahtarı</h3><div class="price">45 TL</div><button onclick="choose('Yumurta Kasası Anahtarı',45)">Sepete Ekle</button></div>
-<div class="card"><h3>🌟 Efsanevi Kasa Anahtarı</h3><div class="price">60 TL</div><button onclick="choose('Efsanevi Kasa Anahtarı',60)">Sepete Ekle</button></div>
-<div class="card"><h3>💎 Elite Kasa Anahtarı</h3><div class="price">80 TL</div><button onclick="choose('Elite Kasa Anahtarı',80)">Sepete Ekle</button></div>
-<div class="card"><h3>⚡ Ultron Kasa Anahtarı</h3><div class="price">80 TL</div><button onclick="choose('Ultron Kasa Anahtarı',80)">Sepete Ekle</button></div>
+<div class="card category" onclick="showCategory('keys')">
+<div class="emoji">🔑</div>
+<h3>Kasa Anahtarları</h3>
+<p>4 farklı anahtar</p>
 </div>
 
-<h2>Özel Eşyalar</h2>
-<div class="grid">
-<div class="card"><h3>⚔️ Özel Eşyalar</h3><p>Fiyat yakında</p></div>
+<div class="card category" onclick="showCategory('special')">
+<div class="emoji">⚔️</div>
+<h3>Özel Eşyalar</h3>
+<p>Özel oyun eşyaları</p>
 </div>
 
-<section id="order">
-<h2>Sipariş Oluştur</h2>
+<div class="card category" onclick="showCategory('other')">
+<div class="emoji">📦</div>
+<h3>Diğer Ürünler</h3>
+<p>Yeni ürünler</p>
+</div>
+</div>
+</section>
+
+<section id="categoryPage" class="hidden">
+<button class="back" onclick="showHome()">← Kategorilere Dön</button>
+<h2 id="categoryTitle">Ürünler</h2>
+<div class="grid" id="products"></div>
+</section>
+
+<section id="cartPage" class="hidden">
+<button class="back" onclick="showHome()">← Mağazaya Dön</button>
+<h2>🛒 Sepetim</h2>
+<div id="cartItems"></div>
+<div class="total">Toplam: <span id="total">0 TL</span></div>
+
+<h2>Sipariş Bilgileri</h2>
 <label>Minecraft Nick'in</label>
 <input id="nick" placeholder="Minecraft oyuncu adın">
-<p>Seçilen ürün: <b id="product">Henüz seçilmedi</b></p>
-<p>Toplam: <b id="total">0 TL</b></p>
-<button onclick="makeOrder()">Sipariş Bilgilerini Hazırla</button>
+
+<button onclick="prepareOrder()">Sipariş Bilgilerini Hazırla</button>
 <button onclick="copyOrder()">Siparişi Kopyala</button>
 <button onclick="openDiscord()">Discord'a Git</button>
-<p class="small">Sipariş bilgilerini kopyalayıp Discord sunucumuzdaki #siparişler kanalına gönderebilirsin.</p>
+
+<p class="small">Sipariş bilgilerini kopyalayıp Discord'daki #siparişler kanalına gönderebilirsin. Gerçek ödeme henüz bağlı değildir.</p>
 <p id="message"></p>
 </section>
+
 </main>
 
 <footer>
+<h3>AsrexSMP</h3>
+<p>Sunucumuza katıl, maceraya başla!</p>
+<a href="https://discord.gg/TDy8v7cRu" target="_blank">
+💬 Discord Sunucumuza Katıl
+</a>
+<p>discord.gg/TDy8v7cRu</p>
 <p>© 2026 AsrexSMP - Tüm hakları saklıdır.</p>
 </footer>
 
 <script>
+const discord="https://discord.gg/TDy8v7cRu";
+
+const products={
+memberships:[
+{name:"VIP",price:70},
+{name:"MVP",price:140},
+{name:"ELITE",price:200},
+{name:"ULTRON",price:350}
+],
+keys:[
+{name:"Yumurta Kasası Anahtarı",price:45},
+{name:"Efsanevi Kasa Anahtarı",price:60},
+{name:"Elite Kasa Anahtarı",price:80},
+{name:"Ultron Kasa Anahtarı",price:80}
+],
+special:[],
+other:[]
+};
+
 let cart=[];
-function choose(name,price){
-cart.push({name,price});
-updateCart();
-document.getElementById("order").scrollIntoView({behavior:"smooth"});
+let orderText="";
+
+function hideAll(){
+["homePage","categoryPage","cartPage"].forEach(id=>{
+document.getElementById(id).classList.add("hidden");
+});
 }
-function updateCart(){
-let total=cart.reduce((sum,item)=>sum+item.price,0);
-document.getElementById("product").textContent=cart.map(x=>x.name).join(", ");
+
+function showHome(){
+hideAll();
+document.getElementById("homePage").classList.remove("hidden");
+window.scrollTo(0,0);
+}
+
+function showCategory(category){
+hideAll();
+document.getElementById("categoryPage").classList.remove("hidden");
+
+const titles={
+memberships:"👑 Üyelikler",
+keys:"🔑 Kasa Anahtarları",
+special:"⚔️ Özel Eşyalar",
+other:"📦 Diğer Ürünler"
+};
+
+document.getElementById("categoryTitle").textContent=titles[category];
+
+let html="";
+if(products[category].length===0){
+html='<div class="card"><h3>Yakında!</h3><p>Bu kategoride yeni ürünler eklenecek.</p></div>';
+}else{
+products[category].forEach((p)=>{
+html+=`<div class="card">
+<h3>${p.name}</h3>
+<div class="price">${p.price} TL</div>
+<button onclick="addCart('${p.name}',${p.price})">Sepete Ekle</button>
+</div>`;
+});
+}
+document.getElementById("products").innerHTML=html;
+window.scrollTo(0,0);
+}
+
+function addCart(name,price){
+let found=cart.find(x=>x.name===name);
+if(found)found.qty++;
+else cart.push({name,price,qty:1});
+updateCount();
+alert(name+" sepete eklendi!");
+}
+
+function updateCount(){
+document.getElementById("count").textContent=
+cart.reduce((s,x)=>s+x.qty,0);
+}
+
+function showCart(){
+hideAll();
+document.getElementById("cartPage").classList.remove("hidden");
+renderCart();
+window.scrollTo(0,0);
+}
+
+function renderCart(){
+let html="";
+if(cart.length===0){
+html="<p>Sepetin şu anda boş.</p>";
+}else{
+cart.forEach((item,i)=>{
+html+=`<div class="product-row">
+<div><strong>${item.name}</strong><br>
+${item.price} TL × ${item.qty} = ${item.price*item.qty} TL</div>
+<div>
+<button onclick="changeQty(${i},-1)">−</button>
+<button onclick="changeQty(${i},1)">+</button>
+<button onclick="removeItem(${i})">Sil</button>
+</div></div>`;
+});
+}
+document.getElementById("cartItems").innerHTML=html;
+let total=cart.reduce((s,x)=>s+x.price*x.qty,0);
 document.getElementById("total").textContent=total+" TL";
+updateCount();
 }
-function makeOrder(){
+
+function changeQty(i,amount){
+cart[i].qty+=amount;
+if(cart[i].qty<=0)cart.splice(i,1);
+renderCart();
+}
+
+function removeItem(i){
+cart.splice(i,1);
+renderCart();
+}
+
+function prepareOrder(){
 let nick=document.getElementById("nick").value.trim();
-if(!nick||cart.length===0){
-document.getElementById("message").textContent="Nickini yaz ve ürün seç.";
+if(!nick){
+document.getElementById("message").textContent="Önce Minecraft nickini yaz!";
 return;
 }
-let total=cart.reduce((sum,item)=>sum+item.price,0);
-window.orderText="🛒 AsrexSMP Siparişi\nMinecraft Nick: "+nick+"\nÜrünler:\n"+cart.map(x=>x.name+" - "+x.price+" TL").join("\n")+"\nToplam: "+total+" TL";
+if(cart.length===0){
+document.getElementById("message").textContent="Sepetin boş!";
+return;
+}
+let total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+orderText="🛒 ASREXSMP SİPARİŞİ\nMinecraft Nick: "+nick+"\n\n"+
+cart.map(x=>x.name+" x"+x.qty+" - "+(x.price*x.qty)+" TL").join("\n")+
+"\n\nTOPLAM: "+total+" TL";
 document.getElementById("message").textContent="Sipariş hazır! Şimdi kopyalayabilirsin.";
 }
+
 async function copyOrder(){
-if(!window.orderText){makeOrder();if(!window.orderText)return;}
+if(!orderText){prepareOrder();if(!orderText)return;}
 try{
-await navigator.clipboard.writeText(window.orderText);
-document.getElementById("message").textContent="Sipariş kopyalandı!";
+await navigator.clipboard.writeText(orderText);
+document.getElementById("message").textContent="Sipariş kopyalandı! Discord'a gönderebilirsin.";
 }catch(e){
-document.getElementById("message").textContent=window.orderText;
+document.getElementById("message").textContent=orderText;
 }
 }
+
 function openDiscord(){
-window.open("https://discord.gg/TDy8v7cRu","_blank");
+window.open(discord,"_blank");
 }
 </script>
+
 </body>
 </html>
